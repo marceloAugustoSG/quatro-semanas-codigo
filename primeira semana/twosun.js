@@ -1,27 +1,22 @@
+// Esse problema consite em dado um array de inteiros e um alvo, retornar os índices dos dois números que somados resultam no alvo.
 
-// two é um problema onde eu recebo um array de numero e um target, o intuito é encontrar 
-// dois numeros no array que somados resultem no targe, e retornar os indices desses numeros do array
-//exemplo: input: nums = [2,7,11,15], target = 9
-//output: [0,1] pois nums[0] + nums[1] = 2 + 7 = 9
-
-
-const nums = [2, 7, 11, 15];
-const target = 9;
 
 function twoSun(nums, target) {
+    /*O código abaixo é uma solução de força bruta, que verifica todos os pares possíveis
+    Dessa forma, ele é bom para listas pequenas, mas não é eficiente para listas grandes.*/
 
+    // Contador apenas para verificar quantas iterações foram feitas
+    let contador = 0;
     for (let i = 0; i < nums.length; i++) {
-        // variavel auxiliar que guarda o valor que falta para completar o target
-        let aux = target - nums[i];
-        // loop interno que verifica se o valor auxiliar existe no array
         for (let j = i + 1; j < nums.length; j++) {
-            // se encontrar o valor auxiliar, retorna os indices
-            if (aux === nums[j]) {
-                return ([i, j]);
+
+            contador++;
+            if (nums[i] + nums[j] === target) {
+                console.log("Contador:", contador);
+                return [i, j];
             }
         }
     }
-
 }
-
-console.log(twoSun(nums, target));
+// Chamando a função para verificar se está funcionando
+console.log(twoSun([2, 7, 11, 15], 18)); 
